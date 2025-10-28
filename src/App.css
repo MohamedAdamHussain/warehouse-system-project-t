@@ -1,0 +1,89 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+
+body {
+  font-family: "Cairo", "Open Sans", sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #f9fafb;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+}
+.sub-title {
+  font-size: 1rem;
+  color: #555;
+}
+
+input.input {
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  width: 100%;
+  padding: 8px;
+  
+  /* @apply border border-gray-300 p-2 rounded mb-4 w-full */
+}
+input.input:focus {
+  outline-color: rgb(0, 119, 199);
+}
+
+.dialog {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: none;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 50%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  background: white;
+  position: relative;
+  direction: rtl;
+  /* animation: fadeIn 0.3s ease-out; */
+}
+/* @keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} */
+@media (max-width: 640px) {
+  .dialog {
+    width: 95%;
+    padding: 1rem;
+  }
+}
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.rtl {
+  direction: rtl;
+}
+
+/* تطبيق الزوايا الدائرية للرأس */
+thead tr th:first-child {
+  border-top-left-radius: 6px;
+}
+thead tr th:last-child {
+  border-top-right-radius: 6px;
+}
+/* تطبيق الزوايا الدائرية للجسم */
+tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 6px;
+}
+tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 6px;
+}
